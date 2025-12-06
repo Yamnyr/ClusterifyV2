@@ -1,0 +1,4 @@
+streamlit
+spotipy
+scikit-learn
+plotly

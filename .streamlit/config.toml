@@ -1,0 +1,6 @@
+[theme]
+primaryColor = "#1ED760"            # Vert Spotify
+backgroundColor = "#121212"         # Fond sombre principal
+secondaryBackgroundColor = "#1F1F1F" # Fond sombre secondaire
+textColor = "#FFFFFF"               # Texte blanc
+font = "sans serif"                 # Police sans serif
