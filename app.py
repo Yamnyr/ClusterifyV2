@@ -681,11 +681,22 @@ def main():
                         avg_energy = np.mean([t['energy'] for t in cluster])
                         avg_danceability = np.mean([t['danceability'] for t in cluster])
 
-                        st.markdown(f"""
-                        - 🎵 **Tempo:** {avg_tempo:.0f} BPM
-                        - ⚡ **Énergie:** {avg_energy:.2f}
-                        - 💃 **Dance:** {avg_danceability:.2f}
-                        """, unsafe_allow_html=True)
+                        col1, col2 = st.columns(2)
+                        with col1:
+                            st.markdown(f"""
+                            - 🎵 **Tempo:** {avg_tempo:.0f} BPM
+                            - ⚡ **Énergie:** {avg_energy:.2f}
+                            - 💃 **Dance:** {avg_danceability:.2f}
+                            - 😊 **Valence:** {np.mean([t['valence'] for t in cluster]):.2f}
+                            - 🎸 **Acoustique:** {np.mean([t['acousticness'] for t in cluster]):.2f}
+                            """, unsafe_allow_html=True)
+                        with col2:
+                            st.markdown(f"""
+                            - 🎹 **Instrumental:** {np.mean([t['instrumentalness'] for t in cluster]):.2f}
+                            - 🗣️ **Speechiness:** {np.mean([t['speechiness'] for t in cluster]):.2f}
+                            - 🎤 **Liveness:** {np.mean([t['liveness'] for t in cluster]):.2f}
+                            - 🔊 **Loudness:** {np.mean([t['loudness'] for t in cluster]):.1f} dB
+                            """, unsafe_allow_html=True)
 
                         if st.button(
                                 f"💾 Créer playlist '{label_info['name']}'",
